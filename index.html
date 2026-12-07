@@ -1,500 +1,151 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interact Distrito 4185 | Liderazgo y Servicio</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        rotaryBlue: '#00539F',
-                        rotaryGold: '#F7A81B',
-                        rotaryDark: '#0C1B2A',
-                        odsGreen: '#26BDE2',
-                        whatsappGreen: '#25D366'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(10px);
-        }
-        .hero-gradient {
-            background: linear-gradient(135deg, #0C1B2A 0%, #00539F 100%);
-        }
-        @keyframes pulse-gentle {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-        .whatsapp-float {
-            animation: pulse-gentle 2s infinite ease-in-out;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interact Veracruz — Distrito 4185</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    .caja-sb { max-width: 680px; margin: 2rem auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 1.5rem; }
+    .campo-sb { width: 100%; padding: 0.65rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 0.7rem; }
+    .oculto { display: none !important; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-rotaryGold selection:text-slate-900">
+<body class="bg-slate-50 text-slate-800">
+  <header class="bg-[#00539F] text-white p-5">
+    <div class="max-w-5xl mx-auto flex flex-wrap justify-between items-center gap-3">
+      <div>
+        <h1 class="text-xl font-extrabold">INTERACT VERACRUZ</h1>
+        <p class="text-xs text-amber-300 font-semibold">Distrito 4185 • WhatsApp: 229 481 6136</p>
+      </div>
+      <a href="https://wa.me/5212294816136" target="_blank" rel="noopener noreferrer" class="bg-emerald-500 text-white px-4 py-2 rounded-lg text-sm font-bold">WhatsApp</a>
+    </div>
+  </header>
 
-    <!-- Navigation Bar -->
-    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="#inicio" class="flex items-center gap-3 group">
-                <!-- Official Rotary/Interact Gear SVG Logo -->
-                <div class="w-11 h-11 flex items-center justify-center shrink-0">
-                    <svg viewBox="0 0 500 500" class="w-full h-full drop-shadow-sm" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="250" cy="250" r="230" fill="#00539F"/>
-                        <path d="M250 35 C235 35 220 40 210 50 L195 70 C185 82 170 88 155 85 L130 80 C110 76 90 88 85 108 L80 132 C77 147 68 160 55 170 L35 185 C18 198 12 220 20 238 L32 260 C40 273 40 289 32 302 L20 324 C12 342 18 364 35 377 L55 392 C68 402 77 415 80 430 L85 454 C90 474 110 486 130 482 L155 477 C170 474 185 480 195 492 L210 512 C220 522 235 527 250 527 C265 527 280 522 290 512 L305 492 C315 480 330 474 345 477 L370 482 C390 486 410 474 415 454 L420 430 C423 415 432 402 445 392 L465 377 C482 364 488 342 480 324 L468 302 C460 289 460 273 468 260 L480 238 C488 220 482 198 465 185 L445 170 C432 160 423 147 420 132 L415 108 C410 88 390 76 370 80 L345 85 C330 88 315 82 305 70 L290 50 C280 40 265 35 250 35 Z" fill="#00539F"/>
-                        <circle cx="250" cy="250" r="195" fill="white"/>
-                        <path d="M125 150 L250 250 L375 150" stroke="#00539F" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                        <line x1="250" y1="250" x2="250" y2="425" stroke="#00539F" stroke-width="45" stroke-linecap="round"/>
-                        <circle cx="250" cy="250" r="75" fill="white"/>
-                        <circle cx="250" cy="250" r="45" fill="#00539F"/>
-                        <circle cx="250" cy="250" r="18" fill="white"/>
-                        <rect x="242" y="222" width="16" height="12" fill="#00539F"/>
-                    </svg>
-                </div>
-                <div>
-                    <span class="block font-extrabold text-base text-slate-900 tracking-tight leading-none">INTERACT</span>
-                    <span class="text-xs font-semibold text-rotaryBlue tracking-widest uppercase">Distrito 4185</span>
-                </div>
-            </a>
+  <main class="max-w-5xl mx-auto px-4 py-10">
+    <section class="text-center mb-10">
+      <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Liderazgo Juvenil y Servicio</h2>
+      <p class="text-slate-600">Proyectos comunitarios y Agenda ODS 2030 en Interact Veracruz (Distrito 4185).</p>
+    </section>
 
-            <!-- Desktop Menu -->
-            <nav class="hidden md:flex items-center gap-8 font-medium text-sm text-slate-600">
-                <a href="#inicio" class="hover:text-rotaryBlue transition-colors">Inicio</a>
-                <a href="#nosotros" class="hover:text-rotaryBlue transition-colors">¿Quiénes Somos?</a>
-                <a href="#proyectos" class="hover:text-rotaryBlue transition-colors">Proyectos</a>
-                <a href="#ods" class="hover:text-rotaryBlue transition-colors">Agenda ODS 2030</a>
-                <a href="#contacto" class="hover:text-rotaryBlue transition-colors">Contacto</a>
-            </nav>
+    <section id="propuestas-ods" class="caja-sb">
+      <span class="inline-block bg-blue-100 text-[#00539F] text-xs font-bold px-3 py-1 rounded-full mb-2">Tarea 6 • Supabase</span>
+      <h3 class="text-xl font-bold mb-1">Propuestas ODS (Interact Veracruz)</h3>
+      <p class="text-sm text-slate-600 mb-4">Regístrate, entra, guarda tu propuesta, recarga la página para comprobarla y sal.</p>
 
-            <div class="hidden md:flex items-center gap-4">
-                <a href="https://wa.me/5212294816136?text=Hola,%20me%20interesa%20unirme%20o%20conocer%20más%20sobre%20Interact%20Distrito%204185" target="_blank" rel="noopener noreferrer" class="bg-whatsappGreen hover:bg-emerald-600 text-white px-5 py-2.5 rounded-full font-bold text-sm shadow-md transition-all flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-lg"></i> WhatsApp Directo
-                </a>
-            </div>
+      <div id="auth-panel">
+        <input id="sb-email" type="email" class="campo-sb" placeholder="Correo electrónico" />
+        <input id="sb-pass" type="password" class="campo-sb" placeholder="Contraseña (mín. 6 caracteres)" />
+        <div class="flex gap-2">
+          <button id="btn-reg" type="button" class="bg-slate-200 text-slate-900 px-4 py-2 rounded-lg font-bold">Registrarse</button>
+          <button id="btn-entrar" type="button" class="bg-[#F7A81B] text-slate-900 px-4 py-2 rounded-lg font-bold">Entrar</button>
+        </div>
+      </div>
 
-            <!-- Mobile Menu Toggle -->
-            <button id="menu-btn" class="md:hidden text-slate-700 focus:outline-none p-2" aria-label="Abrir menú">
-                <i class="fa-solid fa-bars text-2xl"></i>
-            </button>
+      <div id="app-panel" class="oculto">
+        <div class="flex justify-between items-center border-b pb-3 mb-4">
+          <span class="text-sm">Sesión: <strong id="sb-user-email"></strong></span>
+          <button id="btn-salir" type="button" class="bg-red-600 text-white px-3 py-1.5 rounded-lg text-sm font-bold">Salir</button>
         </div>
 
-        <!-- Mobile Dropdown Menu -->
-        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3">
-            <a href="#inicio" class="block py-2 font-medium text-slate-700 hover:text-rotaryBlue">Inicio</a>
-            <a href="#nosotros" class="block py-2 font-medium text-slate-700 hover:text-rotaryBlue">¿Quiénes Somos?</a>
-            <a href="#proyectos" class="block py-2 font-medium text-slate-700 hover:text-rotaryBlue">Proyectos</a>
-            <a href="#ods" class="block py-2 font-medium text-slate-700 hover:text-rotaryBlue">Agenda ODS 2030</a>
-            <a href="#contacto" class="block py-2 font-medium text-slate-700 hover:text-rotaryBlue">Contacto</a>
-            <div class="pt-2">
-                <a href="https://wa.me/5212294816136?text=Hola,%20me%20interesa%20unirme%20o%20conocer%20más%20sobre%20Interact%20Distrito%204185" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-whatsappGreen text-white py-3 rounded-full font-bold shadow-md">
-                    <i class="fa-brands fa-whatsapp"></i> WhatsApp (229 481 6136)
-                </a>
-            </div>
-        </div>
-    </header>
+        <form id="form-sb">
+          <select id="sb-ods" class="campo-sb" required>
+            <option value="">Selecciona un ODS</option>
+            <option value="ODS 3 - Salud y bienestar">ODS 3 - Salud y bienestar</option>
+            <option value="ODS 4 - Educación de calidad">ODS 4 - Educación de calidad</option>
+            <option value="ODS 10 - Reducción de desigualdades">ODS 10 - Reducción de desigualdades</option>
+            <option value="ODS 17 - Alianzas">ODS 17 - Alianzas</option>
+          </select>
+          <textarea id="sb-texto" rows="3" class="campo-sb" placeholder="Escribe tu propuesta..." required></textarea>
+          <button type="submit" class="bg-[#00539F] text-white px-4 py-2.5 rounded-lg font-bold w-full">Guardar propuesta</button>
+        </form>
 
-    <!-- Main Content Container -->
-    <main>
-        <!-- Hero Section -->
-        <section id="inicio" class="relative hero-gradient text-white pt-32 pb-24 md:pt-44 md:pb-36 overflow-hidden">
-            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#F7A81B_1px,transparent_1px)] [background-size:16px_16px]"></div>
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-                <span class="inline-flex items-center gap-2 bg-white/10 text-rotaryGold px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider mb-6 backdrop-blur-sm border border-white/10">
-                    <i class="fa-solid fa-star"></i> Distrito 4185 • México
-                </span>
-                <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl mx-auto leading-tight mb-6">
-                    Liderazgo Juvenil y Servicio Transformador
-                </h1>
-                <p class="text-lg sm:text-xl text-slate-300 max-w-2xl mx-auto font-light mb-10 leading-relaxed">
-                    Jóvenes unidos por la pasión de crear un impacto social positivo, inspirando comunidades y promoviendo el desarrollo sostenible.
-                </p>
-                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-                    <a href="https://wa.me/5212294816136?text=Hola,%20quiero%20unirme%20a%20Interact%20Distrito%204185" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-whatsappGreen hover:bg-emerald-600 text-white font-bold px-8 py-4 rounded-xl shadow-lg transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-xl"></i> Únete por WhatsApp
-                    </a>
-                    <a href="#proyectos" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-8 py-4 rounded-xl backdrop-blur-sm transition-all text-center">
-                        Explorar Proyectos
-                    </a>
-                </div>
-            </div>
-        </section>
+        <h4 class="font-bold mt-6 mb-2">Mis registros guardados</h4>
+        <ul id="sb-lista" class="list-disc pl-5 text-sm space-y-1"></ul>
+      </div>
 
-        <!-- Stats Counter Section -->
-        <section class="bg-white border-b border-slate-200 py-10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-                    <div class="p-4">
-                        <span class="block text-3xl md:text-4xl font-extrabold text-rotaryBlue mb-1">+25</span>
-                        <span class="text-sm font-medium text-slate-500">Clubes Interact Activos</span>
-                    </div>
-                    <div class="p-4">
-                        <span class="block text-3xl md:text-4xl font-extrabold text-rotaryGold mb-1">+500</span>
-                        <span class="text-sm font-medium text-slate-500">Jóvenes Líderes</span>
-                    </div>
-                    <div class="p-4">
-                        <span class="block text-3xl md:text-4xl font-extrabold text-rotaryBlue mb-1">+40</span>
-                        <span class="text-sm font-medium text-slate-500">Proyectos Anuales</span>
-                    </div>
-                    <div class="p-4">
-                        <span class="block text-3xl md:text-4xl font-extrabold text-rotaryGold mb-1">100%</span>
-                        <span class="text-sm font-medium text-slate-500">Impacto Comunitario</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <p id="sb-estado" class="mt-4 text-sm font-semibold text-[#00539F]"></p>
+    </section>
+  </main>
 
-        <!-- About Section -->
-        <section id="nosotros" class="py-20 md:py-28 bg-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <div>
-                        <span class="text-rotaryBlue font-bold text-sm tracking-widest uppercase block mb-2">Sobre Nosotros</span>
-                        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-6">
-                            ¿Qué es Interact Distrito 4185?
-                        </h2>
-                        <p class="text-slate-600 text-base md:text-lg leading-relaxed mb-6">
-                            Interact es un programa internacional patrocinado por Rotary International, diseñado para jóvenes de entre 12 y 18 años que buscan desarrollar sus habilidades de liderazgo mientras descubren el valor del servicio altruista.
-                        </p>
-                        <ul class="space-y-4 mb-8">
-                            <li class="flex items-start gap-3">
-                                <div class="w-6 h-6 rounded-full bg-rotaryBlue/10 text-rotaryBlue flex items-center justify-center font-bold text-xs mt-1 shrink-0">✓</div>
-                                <span class="text-slate-700 font-medium">Fomentar el liderazgo y la integridad personal en la juventud.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-6 h-6 rounded-full bg-rotaryBlue/10 text-rotaryBlue flex items-center justify-center font-bold text-xs mt-1 shrink-0">✓</div>
-                                <span class="text-slate-700 font-medium">Promover la comprensión internacional y la paz global.</span>
-                            </li>
-                            <li class="flex items-start gap-3">
-                                <div class="w-6 h-6 rounded-full bg-rotaryBlue/10 text-rotaryBlue flex items-center justify-center font-bold text-xs mt-1 shrink-0">✓</div>
-                                <span class="text-slate-700 font-medium">Crear soluciones reales a problemáticas locales a través de la acción comunitaria.</span>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="relative">
-                        <div class="bg-rotaryBlue rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
-                            <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-rotaryGold/20 rounded-full blur-2xl"></div>
-                            <h3 class="text-2xl font-bold mb-4">La Prueba Cuádruple</h3>
-                            <p class="text-slate-200 text-sm italic mb-6">De lo que pensamos, decimos o hacemos:</p>
-                            <ol class="space-y-3 text-sm font-medium">
-                                <li class="bg-white/10 p-3 rounded-xl border border-white/10">1. ¿Es la verdad?</li>
-                                <li class="bg-white/10 p-3 rounded-xl border border-white/10">2. ¿Es equitativo para todos los interesados?</li>
-                                <li class="bg-white/10 p-3 rounded-xl border border-white/10">3. ¿Creará buena voluntad y mejores amistades?</li>
-                                <li class="bg-white/10 p-3 rounded-xl border border-white/10">4. ¿Será beneficioso para todos los interesados?</li>
-                            </ol>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+  <footer class="bg-slate-900 text-slate-400 text-center text-xs py-6">
+    Interact Veracruz • Distrito 4185 | Contacto: 229 481 6136
+  </footer>
 
-        <!-- Projects Section -->
-        <section id="proyectos" class="py-20 md:py-28 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center max-w-3xl mx-auto mb-16">
-                    <span class="text-rotaryBlue font-bold text-sm tracking-widest uppercase block mb-2">Iniciativas y Actividades</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">Nuestros Proyectos Distritales</h2>
-                    <p class="text-slate-600 text-base">Descubre cómo los clubes de nuestro distrito generan un cambio positivo duradero en sus comunidades locales.</p>
-                </div>
+  <script>
+    const SUPABASE_URL = "TU_PROJECT_URL_AQUI";
+    const SUPABASE_ANON_KEY = "TU_ANON_PUBLIC_KEY_AQUI";
+    const TABLA = "propuestas_ods";
+    const COL_ODS = "ods";
+    const COL_PROPUESTA = "propuesta";
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Project 1 -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-                        <div class="h-48 bg-rotaryBlue/10 flex items-center justify-center p-6 text-rotaryBlue">
-                            <i class="fa-solid fa-wheelchair text-6xl"></i>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-bold text-rotaryBlue uppercase tracking-wider block mb-2">Inclusión Social</span>
-                                <h3 class="text-xl font-bold text-slate-900 mb-3">Kits Modulares de Accesibilidad</h3>
-                                <p class="text-slate-600 text-sm mb-4">Adaptación de espacios públicos e instituciones con rampas y señalética inclusiva para personas con discapacidad.</p>
-                            </div>
-                            <a href="https://wa.me/5212294816136?text=Hola,%20me%20interesa%20saber%20más%20sobre%20el%20proyecto%20de%20Accesibilidad" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-rotaryBlue hover:underline">
-                                Participar en este proyecto <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const authPanel = document.getElementById("auth-panel");
+    const appPanel = document.getElementById("app-panel");
+    const userEmailEl = document.getElementById("sb-user-email");
+    const listaEl = document.getElementById("sb-lista");
+    const estadoEl = document.getElementById("sb-estado");
 
-                    <!-- Project 2 -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-                        <div class="h-48 bg-amber-500/10 flex items-center justify-center p-6 text-rotaryGold">
-                            <i class="fa-solid fa-seedling text-6xl"></i>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-bold text-amber-600 uppercase tracking-wider block mb-2">Medio Ambiente</span>
-                                <h3 class="text-xl font-bold text-slate-900 mb-3">Jornadas de Reforestación Verde</h3>
-                                <p class="text-slate-600 text-sm mb-4">Plantación masiva de árboles endémicos y talleres de educación ambiental en escuelas primarias y secundarias.</p>
-                            </div>
-                            <a href="https://wa.me/5212294816136?text=Hola,%20me%20interesa%20saber%20más%20sobre%20las%20jornadas%20de%20reforestación" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-rotaryBlue hover:underline">
-                                Participar en este proyecto <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
+    const setMsg = (t, err = false) => { estadoEl.textContent = t; estadoEl.style.color = err ? "#dc2626" : "#00539F"; };
+    const creds = () => ({ email: document.getElementById("sb-email").value.trim(), password: document.getElementById("sb-pass").value });
 
-                    <!-- Project 3 -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col">
-                        <div class="h-48 bg-blue-500/10 flex items-center justify-center p-6 text-sky-600">
-                            <i class="fa-solid fa-graduation-cap text-6xl"></i>
-                        </div>
-                        <div class="p-6 flex-1 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-bold text-sky-600 uppercase tracking-wider block mb-2">Educación y Cultura</span>
-                                <h3 class="text-xl font-bold text-slate-900 mb-3">Campañas de Alfabetización</h3>
-                                <p class="text-slate-600 text-sm mb-4">Donación de material escolar, libros didácticos y asesorías de lectura para niños en situación vulnerable.</p>
-                            </div>
-                            <a href="https://wa.me/5212294816136?text=Hola,%20me%20interesa%20saber%20más%20sobre%20alfabetización" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-rotaryBlue hover:underline">
-                                Participar en este proyecto <i class="fa-solid fa-arrow-right"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+    document.getElementById("btn-reg").onclick = async () => {
+      const { email, password } = creds();
+      const { error } = await sb.auth.signUp({ email, password });
+      setMsg(error ? error.message : "Registrado. Ahora pulsa Entrar.", !!error);
+    };
 
-        <!-- ODS Section -->
-        <section id="ods" class="py-20 md:py-28 bg-slate-900 text-white relative overflow-hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="max-w-3xl mx-auto text-center mb-16">
-                    <span class="text-rotaryGold font-bold text-sm tracking-widest uppercase block mb-2">Agenda Global</span>
-                    <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-4">Compromiso con los ODS (ONU)</h2>
-                    <p class="text-slate-300 text-base">Nuestros proyectos alinean el esfuerzo de la juventud rotaria con los Objetivos de Desarrollo Sostenible para transformar el futuro del planeta.</p>
-                </div>
+    document.getElementById("btn-entrar").onclick = async () => {
+      const { email, password } = creds();
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      setMsg(error ? error.message : "Sesión iniciada.", !!error);
+    };
 
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-                    <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl text-center backdrop-blur-sm">
-                        <div class="w-12 h-12 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center text-xl font-bold mx-auto mb-4">03</div>
-                        <h4 class="font-bold text-base mb-1">Salud y Bienestar</h4>
-                        <p class="text-xs text-slate-400">Promoviendo estilos de vida saludables y apoyo a la salud mental.</p>
-                    </div>
-                    <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl text-center backdrop-blur-sm">
-                        <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl font-bold mx-auto mb-4">04</div>
-                        <h4 class="font-bold text-base mb-1">Educación de Calidad</h4>
-                        <p class="text-xs text-slate-400">Garantizando oportunidades de aprendizaje inclusivo para todos.</p>
-                    </div>
-                    <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl text-center backdrop-blur-sm">
-                        <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl font-bold mx-auto mb-4">10</div>
-                        <h4 class="font-bold text-base mb-1">Reducción de Desigualdades</h4>
-                        <p class="text-xs text-slate-400">Impulsando proyectos de accesibilidad y plena inclusión.</p>
-                    </div>
-                    <div class="bg-slate-800/80 border border-slate-700 p-6 rounded-2xl text-center backdrop-blur-sm">
-                        <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-xl font-bold mx-auto mb-4">17</div>
-                        <h4 class="font-bold text-base mb-1">Alianzas para los Objetivos</h4>
-                        <p class="text-xs text-slate-400">Trabajando en equipo con clubes de todo el mundo.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
+    document.getElementById("btn-salir").onclick = async () => {
+      const { error } = await sb.auth.signOut();
+      setMsg(error ? error.message : "Sesión cerrada.", !!error);
+    };
 
-        <!-- Contact Section -->
-        <section id="contacto" class="py-20 md:py-28 bg-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="bg-rotaryBlue rounded-3xl p-8 md:p-14 text-white shadow-xl flex flex-col md:flex-row justify-between items-center gap-8">
-                    <div class="max-w-xl">
-                        <span class="text-rotaryGold font-bold text-sm tracking-widest uppercase block mb-2">¡Súmate hoy!</span>
-                        <h2 class="text-3xl md:text-4xl font-extrabold mb-4">¿Quieres formar parte de Interact Distrito 4185?</h2>
-                        <p class="text-slate-200 text-sm md:text-base">Mándanos un mensaje directo por WhatsApp al número <span class="font-semibold text-rotaryGold">229 481 6136</span> para conocer tu club más cercano o iniciar un nuevo club en tu comunidad.</p>
-                    </div>
-                    <div class="flex flex-col sm:flex-row gap-4 w-full md:w-auto">
-                        <a href="https://wa.me/5212294816136?text=Hola,%20me%20gustaría%20tener%20más%20información%20sobre%20Interact%20Distrito%204185" target="_blank" rel="noopener noreferrer" class="bg-whatsappGreen hover:bg-emerald-600 text-white font-bold px-8 py-4 rounded-xl text-center shadow-lg transition-all flex items-center justify-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-2xl"></i> Enviar WhatsApp (229 481 6136)
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
+    async function cargarDatos(uid) {
+      listaEl.innerHTML = "";
+      const { data, error } = await sb.from(TABLA).select("*").eq("user_id", uid).order("id", { ascending: false });
+      if (error) return setMsg(error.message, true);
+      if (!data.length) return (listaEl.innerHTML = "<li>Sin registros aún.</li>");
+      data.forEach(r => {
+        const li = document.createElement("li");
+        li.textContent = `${r[COL_ODS] || ""}: ${r[COL_PROPUESTA] || ""}`;
+        listaEl.appendChild(li);
+      });
+    }
 
-    <!-- Floating WhatsApp Button -->
-    <a href="https://wa.me/5212294816136?text=Hola,%20vengo%20de%20la%20página%20web%20y%20quiero%20más%20información%20de%20Interact%20Distrito%204185" target="_blank" rel="noopener noreferrer" class="whatsapp-float fixed bottom-6 right-6 z-50 bg-whatsappGreen text-white w-16 h-16 rounded-full flex items-center justify-center shadow-2xl hover:scale-110 transition-all text-3xl" aria-label="Chat de WhatsApp">
-        <i class="fa-brands fa-whatsapp"></i>
-    </a>
+    document.getElementById("form-sb").onsubmit = async (e) => {
+      e.preventDefault();
+      const { data: { user } } = await sb.auth.getUser();
+      if (!user) return setMsg("Inicia sesión primero.", true);
+      const { error } = await sb.from(TABLA).insert({
+        user_id: user.id,
+        [COL_ODS]: document.getElementById("sb-ods").value,
+        [COL_PROPUESTA]: document.getElementById("sb-texto").value.trim()
+      });
+      if (error) return setMsg(error.message, true);
+      e.target.reset();
+      setMsg("Guardado. Recarga la página para comprobar.");
+      cargarDatos(user.id);
+    };
 
-    <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-            <div class="flex items-center gap-3">
-                <div class="w-8 h-8 flex items-center justify-center">
-                    <svg viewBox="0 0 500 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="250" cy="250" r="230" fill="#00539F"/>
-                        <circle cx="250" cy="250" r="195" fill="white"/>
-                        <path d="M125 150 L250 250 L375 150" stroke="#00539F" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-                        <line x1="250" y1="250" x2="250" y2="425" stroke="#00539F" stroke-width="45" stroke-linecap="round"/>
-                        <circle cx="250" cy="250" r="75" fill="white"/>
-                        <circle cx="250" cy="250" r="45" fill="#00539F"/>
-                    </svg>
-                </div>
-                <span class="font-bold text-white tracking-wide">Interact Distrito 4185</span>
-            </div>
-            <p class="text-xs text-slate-500 text-center md:text-left">
-                &copy; 2026 Interact Distrito 4185. Teléfono de contacto: 229 481 6136. Todos los derechos reservados.
-            </p>
-            <div class="flex gap-4 text-lg">
-                <a href="https://wa.me/5212294816136" target="_blank" rel="noopener noreferrer" class="hover:text-whatsappGreen transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                <a href="#" class="hover:text-rotaryGold transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-                <a href="#" class="hover:text-rotaryGold transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Script for Mobile Menu Toggle -->
-    <script>
-        const menuBtn = document.getElementById('menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        menuBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        mobileMenu.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-    </script>
-<!-- Vista previa - Tarea 5: Supabase Auth (Función en desarrollo) -->
-<section id="vista-previa-auth" class="preview-auth-section" aria-labelledby="titulo-vista-previa">
-  <div class="preview-auth-card">
-    <span class="preview-badge">Función en desarrollo</span>
-    <h2 id="titulo-vista-previa">Seguimiento de ODS y participación (Vista previa)</h2>
-    <p class="preview-description">
-      Prepara tu acceso para guardar los ODS de la Agenda 2030 que te interesan y enviar propuestas a
-      <strong>Interact Veracruz (Distrito 4185)</strong>. El registro y almacenamiento de datos se
-      conectarán con Supabase Auth en la siguiente entrega.
-    </p>
-
-    <form id="form-vista-previa" class="preview-form" novalidate>
-      <label for="correo-auth">Correo electrónico (obligatorio)</label>
-      <input
-        type="email"
-        id="correo-auth"
-        name="correo"
-        placeholder="ejemplo@correo.com"
-        required
-      />
-
-      <label for="nombre-opcional">Nombre o alias (opcional)</label>
-      <input
-        type="text"
-        id="nombre-opcional"
-        name="nombre"
-        placeholder="Cómo te gustaría que te llamen"
-      />
-
-      <label for="ods-interes">ODS de interés (obligatorio)</label>
-      <select id="ods-interes" name="ods" required>
-        <option value="">Selecciona un ODS</option>
-        <option value="ODS 3 - Salud y bienestar">ODS 3 - Salud y bienestar</option>
-        <option value="ODS 4 - Educación de calidad">ODS 4 - Educación de calidad</option>
-        <option value="ODS 6 - Agua limpia y saneamiento">ODS 6 - Agua limpia y saneamiento</option>
-        <option value="ODS 11 - Ciudades y comunidades sostenibles">ODS 11 - Ciudades y comunidades sostenibles</option>
-        <option value="ODS 13 - Acción por el clima">ODS 13 - Acción por el clima</option>
-        <option value="ODS 17 - Alianzas para lograr los objetivos">ODS 17 - Alianzas para lograr los objetivos</option>
-      </select>
-
-      <label for="propuesta-ods">Propuesta o mensaje breve (opcional)</label>
-      <textarea
-        id="propuesta-ods"
-        name="propuesta"
-        rows="3"
-        placeholder="Comparte una idea de acción comunitaria o duda..."
-      ></textarea>
-
-      <button type="submit" class="btn-preview">Simular vista previa de acceso</button>
-    </form>
-
-    <div id="estado-vista-previa" class="preview-status" role="status" aria-live="polite"></div>
-  </div>
-</section>
-
-<style>
-  .preview-auth-section {
-    padding: 2.5rem 1rem;
-  }
-
-  .preview-auth-card {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 1.75rem;
-    border-radius: 12px;
-    border: 1px solid rgba(15, 23, 42, 0.14);
-    background: #ffffff;
-  }
-
-  .preview-badge {
-    display: inline-block;
-    font-size: 0.8rem;
-    font-weight: 700;
-    padding: 0.25rem 0.65rem;
-    border-radius: 999px;
-    background: #fef3c7;
-    color: #92400e;
-    margin-bottom: 0.75rem;
-  }
-
-  .preview-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    margin-top: 1rem;
-  }
-
-  .preview-form input,
-  .preview-form select,
-  .preview-form textarea {
-    padding: 0.65rem 0.75rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    font-size: 1rem;
-  }
-
-  .btn-preview {
-    margin-top: 0.5rem;
-    padding: 0.75rem 1rem;
-    border: none;
-    border-radius: 8px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .preview-status {
-    margin-top: 1rem;
-    font-size: 0.95rem;
-  }
-</style>
-
-<script>
-  const formVistaPrevia = document.getElementById("form-vista-previa");
-  const estadoVistaPrevia = document.getElementById("estado-vista-previa");
-
-  if (formVistaPrevia && estadoVistaPrevia) {
-    formVistaPrevia.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const correo = document.getElementById("correo-auth").value.trim();
-      const ods = document.getElementById("ods-interes").value;
-
-      if (!correo || !ods) {
-        estadoVistaPrevia.textContent =
-          "Función en desarrollo: completa al menos el correo y un ODS para revisar la vista previa.";
-        return;
+    sb.auth.onAuthStateChange(async (_ev, session) => {
+      if (session?.user) {
+        authPanel.classList.add("oculto");
+        appPanel.classList.remove("oculto");
+        userEmailEl.textContent = session.user.email;
+        await cargarDatos(session.user.id);
+      } else {
+        authPanel.classList.remove("oculto");
+        appPanel.classList.add("oculto");
+        listaEl.innerHTML = "";
       }
-
-      estadoVistaPrevia.textContent =
-        `Función en desarrollo: vista previa lista para ${correo} con ${ods}. No se almacenan datos todavía; la autenticación y guardado iniciarán con Supabase Auth.`;
     });
-  }
-</script>
+  </script>
 </body>
 </html>
